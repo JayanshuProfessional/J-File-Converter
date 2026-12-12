@@ -1,0 +1,1593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JJ File Converter - Convert, compress and manage your files online.">
+  <title>JJ File Converter - All File Tools in One Place</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8fc;
+      color: #202433;
+    }
+
+    header {
+      height: 75px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid #eceef3;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: #e63946;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px 45px;
+    }
+
+    .hero h1 {
+      font-size: 43px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #e63946;
+    }
+
+    .hero p {
+      color: #707789;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .search {
+      margin: 30px auto;
+      max-width: 550px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 17px 20px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+
+    .section-description {
+      color: #707789;
+      margin: -8px 0 20px;
+      line-height: 1.5;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .tool {
+      background: white;
+      padding: 25px 20px;
+      border: 1px solid #eceef3;
+      border-radius: 13px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .tool:hover {
+      transform: translateY(-4px);
+      border-color: #e63946;
+      box-shadow: 0 8px 25px #0000000c;
+    }
+
+    .tool-icon {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .tool h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .tool p {
+      color: #777f90;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .no-results {
+      display: none;
+      padding: 35px 20px;
+      text-align: center;
+      color: #707789;
+      background: white;
+      border: 1px solid #eceef3;
+      border-radius: 13px;
+    }
+
+    .converter-panel {
+      margin: 35px 0;
+      padding: 30px;
+      background: white;
+      border: 1px solid #eceef3;
+      border-radius: 13px;
+      text-align: center;
+      box-shadow: 0 8px 25px #0000000b;
+    }
+
+    .converter-panel h2 {
+      margin-bottom: 10px;
+    }
+
+    .converter-panel p {
+      color: #707789;
+      line-height: 1.5;
+    }
+
+    .converter-controls {
+      display: grid;
+      gap: 15px;
+      max-width: 620px;
+      margin: 22px auto 0;
+    }
+
+    .converter-controls input,
+    .converter-controls textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .converter-controls textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .convert-button {
+      padding: 13px 25px;
+      background: #e63946;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .convert-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .converter-status {
+      min-height: 24px;
+      margin-top: 15px;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      margin-top: 65px;
+      background: white;
+      color: #777;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 800px) {
+      .tools {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 0 15px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .tools {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">JJ File Converter</div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#tools">All Tools</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Every File Tool <span>In One Place</span></h1>
+    <p>Convert, compress and manage your documents easily.<br>
+       Fast, simple and secure file tools.</p>
+
+    <div class="search">
+      <input type="text" id="searchBox"
+        placeholder="Search PDF, JPG, Word tools...">
+    </div>
+  </section>
+
+  <main class="container" id="tools">
+    <h2 class="section-title">Popular PDF Tools</h2>
+    <p class="section-description">Create, organize and convert PDF documents.</p>
+
+    <div class="tools" id="toolGrid">
+
+      <div class="tool" data-name="merge pdf">
+        <div class="tool-icon">📑</div>
+        <h3>Merge PDF</h3>
+        <p>Combine multiple PDF files into one document.</p>
+      </div>
+
+      <div class="tool" data-name="split pdf">
+        <div class="tool-icon">✂️</div>
+        <h3>Split PDF</h3>
+        <p>Separate pages from your PDF documents.</p>
+      </div>
+
+      <div class="tool" data-name="compress pdf">
+        <div class="tool-icon">🗜️</div>
+        <h3>Compress PDF</h3>
+        <p>Reduce PDF file size with ease.</p>
+      </div>
+
+      <div class="tool" data-name="pdf to word">
+        <div class="tool-icon">📝</div>
+        <h3>PDF to Word</h3>
+        <p>Convert PDF documents into Word files.</p>
+      </div>
+
+      <div class="tool" data-name="word to pdf">
+        <div class="tool-icon">📄</div>
+        <h3>Word to PDF</h3>
+        <p>Convert Word documents into PDF files.</p>
+      </div>
+
+      <div class="tool" data-name="pdf to jpg">
+        <div class="tool-icon">🖼️</div>
+        <h3>PDF to JPG</h3>
+        <p>Convert PDF pages into images.</p>
+      </div>
+
+      <div class="tool" data-name="protect pdf">
+        <div class="tool-icon">🔒</div>
+        <h3>Protect PDF</h3>
+        <p>Add password protection to PDF files.</p>
+      </div>
+
+      <div class="tool" data-name="unlock pdf">
+        <div class="tool-icon">🔓</div>
+        <h3>Unlock PDF</h3>
+        <p>Manage restrictions on PDFs you own.</p>
+      </div>
+
+    </div>
+
+    <h2 class="section-title">Image Converters</h2>
+    <p class="section-description">Convert images between the most widely used formats.</p>
+
+    <div class="tools">
+      <div class="tool" data-name="jpg to png">
+        <div class="tool-icon">🖼️</div>
+        <h3>JPG to PNG</h3>
+        <p>Convert JPG images to lossless PNG files.</p>
+      </div>
+      <div class="tool" data-name="png to jpg">
+        <div class="tool-icon">🖼️</div>
+        <h3>PNG to JPG</h3>
+        <p>Convert PNG images to compact JPG files.</p>
+      </div>
+      <div class="tool" data-name="jpg to webp">
+        <div class="tool-icon">🌐</div>
+        <h3>JPG to WebP</h3>
+        <p>Convert JPG images to modern WebP format.</p>
+      </div>
+      <div class="tool" data-name="png to webp">
+        <div class="tool-icon">🌐</div>
+        <h3>PNG to WebP</h3>
+        <p>Convert PNG images to efficient WebP files.</p>
+      </div>
+      <div class="tool" data-name="webp to jpg">
+        <div class="tool-icon">🖼️</div>
+        <h3>WebP to JPG</h3>
+        <p>Convert WebP images to widely supported JPG.</p>
+      </div>
+      <div class="tool" data-name="webp to png">
+        <div class="tool-icon">🖼️</div>
+        <h3>WebP to PNG</h3>
+        <p>Convert WebP images to transparent PNG files.</p>
+      </div>
+      <div class="tool" data-name="image to ico">
+        <div class="tool-icon">⭐</div>
+        <h3>Image to ICO</h3>
+        <p>Create ICO favicon files from images.</p>
+      </div>
+      <div class="tool" data-name="image to bmp">
+        <div class="tool-icon">🎨</div>
+        <h3>Image to BMP</h3>
+        <p>Convert images to uncompressed BMP format.</p>
+      </div>
+      <div class="tool" data-name="image to gif">
+        <div class="tool-icon">🎞️</div>
+        <h3>Image to GIF</h3>
+        <p>Convert images to GIF format.</p>
+      </div>
+      <div class="tool" data-name="gif to jpg">
+        <div class="tool-icon">🖼️</div>
+        <h3>GIF to JPG</h3>
+        <p>Convert GIF frames to JPG images.</p>
+      </div>
+      <div class="tool" data-name="svg to png">
+        <div class="tool-icon">📐</div>
+        <h3>SVG to PNG</h3>
+        <p>Render SVG vector graphics as PNG images.</p>
+      </div>
+      <div class="tool" data-name="svg to jpg">
+        <div class="tool-icon">📐</div>
+        <h3>SVG to JPG</h3>
+        <p>Render SVG vector graphics as JPG images.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Document & Office Converters</h2>
+    <p class="section-description">Move your documents between Office and open formats.</p>
+
+    <div class="tools">
+      <div class="tool" data-name="excel to pdf">
+        <div class="tool-icon">📊</div>
+        <h3>Excel to PDF</h3>
+        <p>Convert Excel spreadsheets into PDF documents.</p>
+      </div>
+      <div class="tool" data-name="pdf to excel">
+        <div class="tool-icon">📊</div>
+        <h3>PDF to Excel</h3>
+        <p>Extract PDF tables into Excel spreadsheets.</p>
+      </div>
+      <div class="tool" data-name="powerpoint to pdf">
+        <div class="tool-icon">📽️</div>
+        <h3>PowerPoint to PDF</h3>
+        <p>Convert presentations into PDF slides.</p>
+      </div>
+      <div class="tool" data-name="pdf to powerpoint">
+        <div class="tool-icon">📽️</div>
+        <h3>PDF to PowerPoint</h3>
+        <p>Convert PDF pages into editable slides.</p>
+      </div>
+      <div class="tool" data-name="word to txt">
+        <div class="tool-icon">📝</div>
+        <h3>Word to TXT</h3>
+        <p>Extract plain text from Word documents.</p>
+      </div>
+      <div class="tool" data-name="txt to pdf">
+        <div class="tool-icon">📄</div>
+        <h3>TXT to PDF</h3>
+        <p>Convert plain text files into PDF documents.</p>
+      </div>
+      <div class="tool" data-name="html to pdf">
+        <div class="tool-icon">🌐</div>
+        <h3>HTML to PDF</h3>
+        <p>Save web pages as PDF documents.</p>
+      </div>
+      <div class="tool" data-name="pdf to html">
+        <div class="tool-icon">🌐</div>
+        <h3>PDF to HTML</h3>
+        <p>Convert PDF content into HTML pages.</p>
+      </div>
+      <div class="tool" data-name="rtf to pdf">
+        <div class="tool-icon">📄</div>
+        <h3>RTF to PDF</h3>
+        <p>Convert Rich Text files to PDF format.</p>
+      </div>
+      <div class="tool" data-name="odt to pdf">
+        <div class="tool-icon">📄</div>
+        <h3>ODT to PDF</h3>
+        <p>Convert OpenDocument text files to PDF.</p>
+      </div>
+      <div class="tool" data-name="ods to xlsx">
+        <div class="tool-icon">📊</div>
+        <h3>ODS to XLSX</h3>
+        <p>Convert OpenDocument spreadsheets to Excel.</p>
+      </div>
+      <div class="tool" data-name="csv to xlsx">
+        <div class="tool-icon">📊</div>
+        <h3>CSV to XLSX</h3>
+        <p>Convert comma-separated data to Excel.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Audio & Video Converters</h2>
+    <p class="section-description">Convert popular media formats for any device.</p>
+
+    <div class="tools">
+      <div class="tool" data-name="mp4 to mp3">
+        <div class="tool-icon">🎵</div>
+        <h3>MP4 to MP3</h3>
+        <p>Extract audio from MP4 video files.</p>
+      </div>
+      <div class="tool" data-name="mp3 to wav">
+        <div class="tool-icon">🎵</div>
+        <h3>MP3 to WAV</h3>
+        <p>Convert MP3 audio to uncompressed WAV.</p>
+      </div>
+      <div class="tool" data-name="wav to mp3">
+        <div class="tool-icon">🎵</div>
+        <h3>WAV to MP3</h3>
+        <p>Convert WAV audio to compact MP3.</p>
+      </div>
+      <div class="tool" data-name="m4a to mp3">
+        <div class="tool-icon">🎵</div>
+        <h3>M4A to MP3</h3>
+        <p>Convert M4A audio files to MP3 format.</p>
+      </div>
+      <div class="tool" data-name="ogg to mp3">
+        <div class="tool-icon">🎵</div>
+        <h3>OGG to MP3</h3>
+        <p>Convert OGG audio files to MP3 format.</p>
+      </div>
+      <div class="tool" data-name="flac to mp3">
+        <div class="tool-icon">🎵</div>
+        <h3>FLAC to MP3</h3>
+        <p>Convert lossless FLAC files to MP3.</p>
+      </div>
+      <div class="tool" data-name="mov to mp4">
+        <div class="tool-icon">🎬</div>
+        <h3>MOV to MP4</h3>
+        <p>Convert QuickTime MOV videos to MP4.</p>
+      </div>
+      <div class="tool" data-name="avi to mp4">
+        <div class="tool-icon">🎬</div>
+        <h3>AVI to MP4</h3>
+        <p>Convert AVI videos to widely supported MP4.</p>
+      </div>
+      <div class="tool" data-name="mkv to mp4">
+        <div class="tool-icon">🎬</div>
+        <h3>MKV to MP4</h3>
+        <p>Convert MKV videos to MP4 format.</p>
+      </div>
+      <div class="tool" data-name="webm to mp4">
+        <div class="tool-icon">🎬</div>
+        <h3>WebM to MP4</h3>
+        <p>Convert WebM videos to MP4 format.</p>
+      </div>
+      <div class="tool" data-name="video to gif">
+        <div class="tool-icon">🎞️</div>
+        <h3>Video to GIF</h3>
+        <p>Create animated GIFs from video clips.</p>
+      </div>
+      <div class="tool" data-name="video to webm">
+        <div class="tool-icon">🎬</div>
+        <h3>Video to WebM</h3>
+        <p>Convert videos to compact WebM format.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Archive & Data Converters</h2>
+    <p class="section-description">Convert and package files in common data formats.</p>
+
+    <div class="tools">
+      <div class="tool" data-name="json to csv">
+        <div class="tool-icon">{ }</div>
+        <h3>JSON to CSV</h3>
+        <p>Convert JSON data into CSV spreadsheets.</p>
+      </div>
+      <div class="tool" data-name="csv to json">
+        <div class="tool-icon">{ }</div>
+        <h3>CSV to JSON</h3>
+        <p>Convert CSV rows into structured JSON.</p>
+      </div>
+      <div class="tool" data-name="xml to json">
+        <div class="tool-icon">{ }</div>
+        <h3>XML to JSON</h3>
+        <p>Convert XML documents into JSON data.</p>
+      </div>
+      <div class="tool" data-name="json to xml">
+        <div class="tool-icon">{ }</div>
+        <h3>JSON to XML</h3>
+        <p>Convert JSON data into XML documents.</p>
+      </div>
+      <div class="tool" data-name="yaml to json">
+        <div class="tool-icon">{ }</div>
+        <h3>YAML to JSON</h3>
+        <p>Convert YAML configuration into JSON.</p>
+      </div>
+      <div class="tool" data-name="json to yaml">
+        <div class="tool-icon">{ }</div>
+        <h3>JSON to YAML</h3>
+        <p>Convert JSON data into YAML format.</p>
+      </div>
+      <div class="tool" data-name="zip to tar">
+        <div class="tool-icon">🗜️</div>
+        <h3>ZIP to TAR</h3>
+        <p>Convert ZIP archives into TAR files.</p>
+      </div>
+      <div class="tool" data-name="tar to zip">
+        <div class="tool-icon">🗜️</div>
+        <h3>TAR to ZIP</h3>
+        <p>Convert TAR archives into ZIP files.</p>
+      </div>
+      <div class="tool" data-name="7z to zip">
+        <div class="tool-icon">🗜️</div>
+        <h3>7Z to ZIP</h3>
+        <p>Convert 7-Zip archives into ZIP files.</p>
+      </div>
+      <div class="tool" data-name="rar to zip">
+        <div class="tool-icon">🗜️</div>
+        <h3>RAR to ZIP</h3>
+        <p>Convert RAR archives into ZIP files.</p>
+      </div>
+      <div class="tool" data-name="base64 encode">
+        <div class="tool-icon">🔤</div>
+        <h3>Base64 Encode</h3>
+        <p>Encode files and text in Base64 format.</p>
+      </div>
+      <div class="tool" data-name="base64 decode">
+        <div class="tool-icon">🔤</div>
+        <h3>Base64 Decode</h3>
+        <p>Decode Base64 text back into files.</p>
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">No matching file converter found.</div>
+
+    <section class="converter-panel" id="converterPanel">
+      <h2 id="converterTitle">📑 Merge PDF</h2>
+      <p id="converterDescription">Select multiple PDF files to combine them.</p>
+
+      <div class="converter-controls">
+        <input type="file" id="converterFile" accept=".pdf,application/pdf" multiple>
+        <textarea id="converterText" hidden
+          placeholder="Paste text or Base64 data here..."></textarea>
+        <button class="convert-button" id="convertBtn">Convert & Download</button>
+      </div>
+
+      <p class="converter-status" id="converterStatus" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer id="about">
+    <p>© 2026 JJ File Converter. All rights reserved.</p>
+    <p style="margin-top:10px;">Simple tools for all your file needs.</p>
+  </footer>
+
+  <script>
+    const searchBox = document.getElementById("searchBox");
+    const tools = document.querySelectorAll(".tool[data-name]");
+    const noResults = document.getElementById("noResults");
+
+    searchBox.addEventListener("input", function () {
+      const query = this.value.toLowerCase();
+      let visibleTools = 0;
+
+      tools.forEach(tool => {
+        const name = tool.dataset.name;
+        const matches = name.includes(query);
+        tool.style.display = matches ? "block" : "none";
+        if (matches) visibleTools++;
+      });
+
+      noResults.style.display = visibleTools ? "none" : "block";
+    });
+  </script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+(() => {
+  const toolCards = document.querySelectorAll(".tool[data-name]");
+  const converterTitle = document.getElementById("converterTitle");
+  const converterDescription = document.getElementById("converterDescription");
+  const converterFile = document.getElementById("converterFile");
+  const converterText = document.getElementById("converterText");
+  const convertBtn = document.getElementById("convertBtn");
+  const converterStatus = document.getElementById("converterStatus");
+  let selectedTool = "merge pdf";
+
+  const toolSettings = {
+    "merge pdf": ["Merge PDF", "Select multiple PDF files to combine.", ".pdf,application/pdf", true],
+    "split pdf": ["Split PDF", "Select a PDF. Every page will be saved in a ZIP.", ".pdf,application/pdf", false],
+    "compress pdf": ["Compress PDF", "Select a PDF to optimize its structure.", ".pdf,application/pdf", false],
+    "pdf to word": ["PDF to Word", "Extract PDF text into a DOCX document.", ".pdf,application/pdf", false],
+    "word to pdf": ["Word to PDF", "Convert a DOCX document into PDF.", ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", false],
+    "pdf to jpg": ["PDF to JPG", "Convert every PDF page into a JPG image ZIP.", ".pdf,application/pdf", false],
+    "protect pdf": ["Protect PDF", "PDF encryption requires a server-side PDF engine.", ".pdf,application/pdf", false],
+    "unlock pdf": ["Unlock PDF", "Removing PDF passwords requires a server-side PDF engine.", ".pdf,application/pdf", false],
+    "jpg to png": ["JPG to PNG", "Select a JPG image.", ".jpg,.jpeg,image/jpeg", false],
+    "png to jpg": ["PNG to JPG", "Select a PNG image.", ".png,image/png", false],
+    "jpg to webp": ["JPG to WebP", "Select a JPG image.", ".jpg,.jpeg,image/jpeg", false],
+    "png to webp": ["PNG to WebP", "Select a PNG image.", ".png,image/png", false],
+    "webp to jpg": ["WebP to JPG", "Select a WebP image.", ".webp,image/webp", false],
+    "webp to png": ["WebP to PNG", "Select a WebP image.", ".webp,image/webp", false],
+    "image to ico": ["Image to ICO", "Select an image to create an ICO file.", "image/*", false],
+    "image to bmp": ["Image to BMP", "Select an image to create a BMP file.", "image/*", false],
+    "image to gif": ["Image to GIF", "Select an image to create a GIF file.", "image/*", false],
+    "gif to jpg": ["GIF to JPG", "Select a GIF image.", ".gif,image/gif", false],
+    "svg to png": ["SVG to PNG", "Select an SVG image.", ".svg,image/svg+xml", false],
+    "svg to jpg": ["SVG to JPG", "Select an SVG image.", ".svg,image/svg+xml", false],
+    "excel to pdf": ["Excel to PDF", "Select an XLS/XLSX spreadsheet.", ".xls,.xlsx,.xlsm,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", false],
+    "pdf to excel": ["PDF to Excel", "Extract PDF text into an XLSX workbook.", ".pdf,application/pdf", false],
+    "powerpoint to pdf": ["PowerPoint to PDF", "Select a PPTX presentation.", ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation", false],
+    "pdf to powerpoint": ["PDF to PowerPoint", "Create a PPTX presentation from PDF text.", ".pdf,application/pdf", false],
+    "word to txt": ["Word to TXT", "Extract text from a DOCX document.", ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", false],
+    "txt to pdf": ["TXT to PDF", "Select a plain text file.", ".txt,text/plain", false],
+    "html to pdf": ["HTML to PDF", "Select an HTML file.", ".html,.htm,text/html", false],
+    "pdf to html": ["PDF to HTML", "Extract PDF text into an HTML file.", ".pdf,application/pdf", false],
+    "rtf to pdf": ["RTF to PDF", "Select an RTF document.", ".rtf,application/rtf,text/rtf", false],
+    "odt to pdf": ["ODT to PDF", "Select an ODT document.", ".odt,application/vnd.oasis.opendocument.text", false],
+    "ods to xlsx": ["ODS to XLSX", "Select an ODS spreadsheet.", ".ods,application/vnd.oasis.opendocument.spreadsheet", false],
+    "csv to xlsx": ["CSV to XLSX", "Select a CSV file.", ".csv,text/csv", false],
+    "mp4 to mp3": ["MP4 to MP3", "Extract MP3 audio from MP4.", ".mp4,video/mp4", false],
+    "mp3 to wav": ["MP3 to WAV", "Convert MP3 audio to WAV.", ".mp3,audio/mpeg", false],
+    "wav to mp3": ["WAV to MP3", "Convert WAV audio to MP3.", ".wav,audio/wav", false],
+    "m4a to mp3": ["M4A to MP3", "Convert M4A audio to MP3.", ".m4a,audio/mp4", false],
+    "ogg to mp3": ["OGG to MP3", "Convert OGG audio to MP3.", ".ogg,audio/ogg", false],
+    "flac to mp3": ["FLAC to MP3", "Convert FLAC audio to MP3.", ".flac,audio/flac", false],
+    "mov to mp4": ["MOV to MP4", "Convert MOV video to MP4.", ".mov,.qt,video/quicktime", false],
+    "avi to mp4": ["AVI to MP4", "Convert AVI video to MP4.", ".avi,video/x-msvideo", false],
+    "mkv to mp4": ["MKV to MP4", "Convert MKV video to MP4.", ".mkv,video/x-matroska", false],
+    "webm to mp4": ["WebM to MP4", "Convert WebM video to MP4.", ".webm,video/webm", false],
+    "video to gif": ["Video to GIF", "Select a video to create an animated GIF.", "video/*", false],
+    "video to webm": ["Video to WebM", "Select a video to convert to WebM.", "video/*", false],
+    "json to csv": ["JSON to CSV", "Select a JSON file.", ".json,application/json", false],
+    "csv to json": ["CSV to JSON", "Select a CSV file.", ".csv,text/csv", false],
+    "xml to json": ["XML to JSON", "Select an XML file.", ".xml,application/xml,text/xml", false],
+    "json to xml": ["JSON to XML", "Select a JSON file.", ".json,application/json", false],
+    "yaml to json": ["YAML to JSON", "Select a YAML file.", ".yaml,.yml,text/yaml", false],
+    "json to yaml": ["JSON to YAML", "Select a JSON file.", ".json,application/json", false],
+    "zip to tar": ["ZIP to TAR", "Select a ZIP archive.", ".zip,application/zip", false],
+    "tar to zip": ["TAR to ZIP", "Select a TAR archive.", ".tar,application/x-tar", false],
+    "7z to zip": ["7Z to ZIP", "Select a 7Z archive.", ".7z,application/x-7z-compressed", false],
+    "rar to zip": ["RAR to ZIP", "Select a RAR archive.", ".rar,application/vnd.rar", false],
+    "base64 encode": ["Base64 Encode", "Select a file to encode.", "*/*", false],
+    "base64 decode": ["Base64 Decode", "Paste Base64 data below.", "", false]
+  };
+
+  const scriptCache = new Map();
+  function loadScript(src) {
+    if (scriptCache.has(src)) return scriptCache.get(src);
+    const promise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Could not load conversion library."));
+      document.head.appendChild(script);
+    });
+    scriptCache.set(src, promise);
+    return promise;
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadText(text, filename, mime) {
+    downloadBlob(new Blob([text], { type: mime }), filename);
+  }
+
+  function baseName(file) {
+    return file.name.replace(/\.[^.]+$/, "");
+  }
+
+  function extension(name) {
+    return name.split(".").pop().toLowerCase();
+  }
+
+  function setStatus(message, isError = false) {
+    converterStatus.textContent = message;
+    converterStatus.style.color = isError ? "#b42318" : "#555";
+  }
+
+  function selectTool(name) {
+    selectedTool = name;
+    const settings = toolSettings[name];
+    converterTitle.textContent = settings[0];
+    converterDescription.textContent = settings[1];
+    converterFile.accept = settings[2];
+    converterFile.multiple = settings[3];
+    converterFile.value = "";
+    converterFile.hidden = name === "base64 decode";
+    converterText.hidden = name !== "base64 decode";
+    converterText.value = "";
+    setStatus("");
+    document.getElementById("converterPanel").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
+  toolCards.forEach(tool => {
+    tool.setAttribute("role", "button");
+    tool.setAttribute("tabindex", "0");
+    tool.addEventListener("click", () => selectTool(tool.dataset.name));
+    tool.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectTool(tool.dataset.name);
+      }
+    });
+  });
+
+  convertBtn.addEventListener("click", convertSelected);
+  selectTool(selectedTool);
+
+  async function convertSelected() {
+    convertBtn.disabled = true;
+    setStatus("Preparing conversion...");
+
+    try {
+      const file = converterFile.files[0];
+      if (selectedTool !== "base64 decode" && !file) {
+        throw new Error("Please select a file.");
+      }
+
+      if (selectedTool === "merge pdf") {
+        await convertMergePdf();
+      } else if (selectedTool === "split pdf" || selectedTool === "compress pdf" ||
+                 selectedTool === "pdf to jpg" || selectedTool === "pdf to word" ||
+                 selectedTool === "pdf to html" || selectedTool === "pdf to excel" ||
+                 selectedTool === "pdf to powerpoint") {
+        await convertPdfTool(file);
+      } else if (selectedTool === "word to pdf" || selectedTool === "word to txt" ||
+                 selectedTool === "txt to pdf" || selectedTool === "html to pdf" ||
+                 selectedTool === "rtf to pdf" || selectedTool === "odt to pdf" ||
+                 selectedTool === "excel to pdf" || selectedTool === "powerpoint to pdf" ||
+                 selectedTool === "ods to xlsx" || selectedTool === "csv to xlsx") {
+        await convertOfficeTool(file);
+      } else if (selectedTool.includes(" to ") && !selectedTool.includes("pdf") &&
+                 !selectedTool.includes("zip") && !selectedTool.includes("tar") &&
+                 !selectedTool.includes("rar") && !selectedTool.includes("7z") &&
+                 !selectedTool.includes("json") && !selectedTool.includes("csv") &&
+                 !selectedTool.includes("xml") && !selectedTool.includes("yaml") &&
+                 !selectedTool.includes("base64") &&
+                 (selectedTool.includes("jpg") || selectedTool.includes("png") ||
+                  selectedTool.includes("webp") || selectedTool.includes("gif") ||
+                  selectedTool.includes("svg") || selectedTool.includes("bmp") ||
+                  selectedTool.includes("ico") || selectedTool.includes("image"))) {
+        await convertImageTool(file);
+      } else if (selectedTool.includes("json") || selectedTool.includes("csv") ||
+                 selectedTool.includes("xml") || selectedTool.includes("yaml")) {
+        await convertDataTool(file);
+      } else if (selectedTool.includes("base64")) {
+        await convertBase64Tool(file);
+      } else if (selectedTool.includes("zip") || selectedTool.includes("tar") ||
+                 selectedTool.includes("rar") || selectedTool.includes("7z")) {
+        await convertArchiveTool(file);
+      } else if (selectedTool.includes("mp3") || selectedTool.includes("wav") ||
+                 selectedTool.includes("m4a") || selectedTool.includes("ogg") ||
+                 selectedTool.includes("flac") || selectedTool.includes("mp4") ||
+                 selectedTool.includes("mov") || selectedTool.includes("avi") ||
+                 selectedTool.includes("mkv") || selectedTool.includes("webm") ||
+                 selectedTool.includes("video")) {
+        await convertMediaTool(file);
+      } else {
+        throw new Error("This tool needs a server-side conversion engine.");
+      }
+    } catch (error) {
+      console.error(error);
+      setStatus(error.message || "Conversion failed.", true);
+    } finally {
+      convertBtn.disabled = false;
+    }
+  }
+
+  async function convertMergePdf() {
+    const files = Array.from(converterFile.files);
+    if (files.length < 2) throw new Error("Please select at least 2 PDF files.");
+    const mergedPdf = await PDFLib.PDFDocument.create();
+    for (const file of files) {
+      const pdf = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+      const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+      pages.forEach(page => mergedPdf.addPage(page));
+    }
+    const bytes = await mergedPdf.save();
+    downloadBlob(new Blob([bytes], { type: "application/pdf" }), "JJ-Merged-PDF.pdf");
+    setStatus("PDF merged successfully.");
+  }
+
+  async function loadPdfJs() {
+    if (window.pdfjsLib) return window.pdfjsLib;
+    await loadScript("https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    return window.pdfjsLib;
+  }
+
+  async function loadZip() {
+    if (window.JSZip) return window.JSZip;
+    await loadScript("https://unpkg.com/jszip@3.10.1/dist/jszip.min.js");
+    return window.JSZip;
+  }
+
+  async function loadXlsx() {
+    if (window.XLSX) return window.XLSX;
+    await loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js");
+    return window.XLSX;
+  }
+
+  async function loadPptx() {
+    if (window.PptxGenJS) return window.PptxGenJS;
+    await loadScript("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js");
+    return window.PptxGenJS;
+  }
+
+  async function loadGif() {
+    if (window.GIF) return window.GIF;
+    await loadScript("https://unpkg.com/gif.js.optimized@1.0.1/dist/gif.js");
+    return window.GIF;
+  }
+
+  async function loadFfmpeg() {
+    if (window.FFmpegWASM) return window.FFmpegWASM;
+    await loadScript("https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/index.js");
+    return window.FFmpegWASM;
+  }
+
+  async function loadLibarchive() {
+    if (window.libarchive) return window.libarchive;
+    await loadScript("https://unpkg.com/libarchive.js@1.3.0/dist/libarchive.js");
+    return window.libarchive;
+  }
+
+  async function extractPdfText(file) {
+    const pdfjs = await loadPdfJs();
+    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const pages = [];
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      const content = await page.getTextContent();
+      pages.push(content.items.map(item => item.str).join(" "));
+    }
+    return pages.join("\n\n");
+  }
+
+  async function extractPdfPages(file) {
+    const pdfjs = await loadPdfJs();
+    return pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+  }
+
+  async function textToPdf(text, filename) {
+    const pdf = await PDFLib.PDFDocument.create();
+    const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+    const cleanText = text.replace(/[^\x20-\x7E\n\r\t]/g, " ");
+    const lines = cleanText.split(/\r?\n/).flatMap(line => {
+      const chunks = [];
+      for (let index = 0; index < line.length; index += 90) {
+        chunks.push(line.slice(index, index + 90));
+      }
+      return chunks.length ? chunks : [""];
+    });
+    let page = pdf.addPage([612, 792]);
+    let y = 742;
+    for (const line of lines) {
+      if (y < 50) {
+        page = pdf.addPage([612, 792]);
+        y = 742;
+      }
+      page.drawText(line, { x: 50, y, size: 11, font });
+      y -= 15;
+    }
+    const bytes = await pdf.save();
+    downloadBlob(new Blob([bytes], { type: "application/pdf" }), filename);
+  }
+
+  function xmlEscape(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function extractDocxText(file) {
+    const JSZip = await loadZip();
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+    const xml = await zip.file("word/document.xml").async("text");
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const paragraphs = Array.from(doc.getElementsByTagNameNS("*", "p"));
+    return paragraphs.map(paragraph =>
+      Array.from(paragraph.getElementsByTagNameNS("*", "t"))
+        .map(node => node.textContent)
+        .join("")
+    ).join("\n");
+  }
+
+  async function extractOdtText(file) {
+    const JSZip = await loadZip();
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+    const xml = await zip.file("content.xml").async("text");
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const paragraphs = Array.from(doc.getElementsByTagNameNS("*", "p"));
+    return paragraphs.map(node => node.textContent).join("\n");
+  }
+
+  async function extractPptxText(file) {
+    const JSZip = await loadZip();
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+    const slideNames = Object.keys(zip.files)
+      .filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name))
+      .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+    const slides = [];
+    for (const name of slideNames) {
+      const xml = await zip.file(name).async("text");
+      const doc = new DOMParser().parseFromString(xml, "application/xml");
+      const textNodes = Array.from(doc.getElementsByTagNameNS("*", "t"));
+      slides.push(textNodes.map(node => node.textContent).join(" "));
+    }
+    return slides.join("\n\n");
+  }
+
+  async function createDocx(text, filename) {
+    const JSZip = await loadZip();
+    const zip = new JSZip();
+    const paragraphs = text.split(/\r?\n/)
+      .map(line => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line)}</w:t></w:r></w:p>`)
+      .join("");
+    zip.file("[Content_Types].xml",
+      '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '</Types>');
+    zip.file("_rels/.rels",
+      '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>');
+    zip.file("word/document.xml",
+      '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      `<w:body>${paragraphs}<w:sectPr/></w:body></w:document>`);
+    const bytes = await zip.generateAsync({ type: "uint8array" });
+    downloadBlob(new Blob([bytes], {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    }), filename);
+  }
+
+  async function convertPdfTool(file) {
+    if (selectedTool === "split pdf") {
+      const JSZip = await loadZip();
+      const source = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+      const zip = new JSZip();
+      for (let index = 0; index < source.getPageCount(); index++) {
+        const output = await PDFLib.PDFDocument.create();
+        const [page] = await output.copyPages(source, [index]);
+        output.addPage(page);
+        zip.file(`page-${index + 1}.pdf`, await output.save());
+      }
+      downloadBlob(await zip.generateAsync({ type: "blob" }), "JJ-Split-PDF.zip");
+      setStatus("PDF split successfully.");
+      return;
+    }
+
+    if (selectedTool === "compress pdf") {
+      const source = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+      const bytes = await source.save({ useObjectStreams: true });
+      downloadBlob(new Blob([bytes], { type: "application/pdf" }), `${baseName(file)}-compressed.pdf`);
+      setStatus("PDF optimized successfully.");
+      return;
+    }
+
+    if (selectedTool === "pdf to jpg") {
+      const pdf = await extractPdfPages(file);
+      const JSZip = await loadZip();
+      const zip = new JSZip();
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        zip.file(`page-${pageNumber}.jpg`, await canvasToBlob(canvas, "image/jpeg", 0.92));
+      }
+      downloadBlob(await zip.generateAsync({ type: "blob" }), `${baseName(file)}-jpg.zip`);
+      setStatus("PDF pages converted to JPG.");
+      return;
+    }
+
+    const text = await extractPdfText(file);
+    if (selectedTool === "pdf to word") {
+      await createDocx(text, `${baseName(file)}.docx`);
+      setStatus("PDF text converted to DOCX.");
+    } else if (selectedTool === "pdf to html") {
+      downloadText(
+        `<!doctype html><html><body><pre>${xmlEscape(text)}</pre></body></html>`,
+        `${baseName(file)}.html`,
+        "text/html"
+      );
+      setStatus("PDF text converted to HTML.");
+    } else if (selectedTool === "pdf to excel") {
+      const XLSX = await loadXlsx();
+      const rows = text.split(/\n+/).filter(Boolean).map(line => [line]);
+      const worksheet = XLSX.utils.aoa_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "PDF Text");
+      const bytes = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+      downloadBlob(new Blob([bytes], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }), `${baseName(file)}.xlsx`);
+      setStatus("PDF text converted to XLSX.");
+    } else if (selectedTool === "pdf to powerpoint") {
+      const PptxGenJS = await loadPptx();
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_WIDE";
+      text.split(/\n\n+/).filter(Boolean).forEach(paragraph => {
+        const slide = pptx.addSlide();
+        slide.addText(paragraph, { x: 0.7, y: 0.7, w: 8.6, h: 5.8, fontSize: 22 });
+      });
+      await pptx.writeFile({ fileName: `${baseName(file)}.pptx` });
+      setStatus("PDF text converted to PPTX.");
+    }
+  }
+
+  async function convertOfficeTool(file) {
+    if (selectedTool === "word to txt") {
+      const text = await extractDocxText(file);
+      downloadText(text, `${baseName(file)}.txt`, "text/plain");
+      setStatus("Word document converted to TXT.");
+      return;
+    }
+
+    if (selectedTool === "word to pdf") {
+      await textToPdf(await extractDocxText(file), `${baseName(file)}.pdf`);
+      setStatus("Word document converted to PDF.");
+      return;
+    }
+
+    if (selectedTool === "odt to pdf") {
+      await textToPdf(await extractOdtText(file), `${baseName(file)}.pdf`);
+      setStatus("ODT document converted to PDF.");
+      return;
+    }
+
+    if (selectedTool === "powerpoint to pdf") {
+      await textToPdf(await extractPptxText(file), `${baseName(file)}.pdf`);
+      setStatus("PowerPoint converted to PDF.");
+      return;
+    }
+
+    if (selectedTool === "txt to pdf" || selectedTool === "html to pdf" ||
+        selectedTool === "rtf to pdf") {
+      let text = await file.text();
+      if (selectedTool === "html to pdf") {
+        const doc = new DOMParser().parseFromString(text, "text/html");
+        text = doc.body.textContent || "";
+      } else if (selectedTool === "rtf to pdf") {
+        text = text.replace(/\\'[0-9a-f]{2}/gi, " ")
+          .replace(/\\[a-z]+-?\d* ?/gi, "")
+          .replace(/[{}]/g, "");
+      }
+      await textToPdf(text, `${baseName(file)}.pdf`);
+      setStatus("Document converted to PDF.");
+      return;
+    }
+
+    const XLSX = await loadXlsx();
+    if (selectedTool === "excel to pdf") {
+      const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+      await textToPdf(rows.map(row => row.join("\t")).join("\n"), `${baseName(file)}.pdf`);
+      setStatus("Spreadsheet converted to PDF.");
+      return;
+    }
+
+    if (selectedTool === "ods to xlsx") {
+      const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const bytes = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+      downloadBlob(new Blob([bytes], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }), `${baseName(file)}.xlsx`);
+      setStatus("ODS spreadsheet converted to XLSX.");
+      return;
+    }
+
+    if (selectedTool === "csv to xlsx") {
+      const workbook = XLSX.read(await file.text(), { type: "string", raw: true });
+      const bytes = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+      downloadBlob(new Blob([bytes], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }), `${baseName(file)}.xlsx`);
+      setStatus("CSV converted to XLSX.");
+    }
+  }
+
+  function canvasToBlob(canvas, mime, quality) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Image conversion failed.")),
+        mime, quality);
+    });
+  }
+
+  async function loadImage(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("Could not read this image."));
+        image.src = url;
+      });
+      return image;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function imageToCanvas(image) {
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth || image.width;
+    canvas.height = image.naturalHeight || image.height;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    return canvas;
+  }
+
+  function canvasToBmp(canvas) {
+    const context = canvas.getContext("2d");
+    const { width, height } = canvas;
+    const pixels = context.getImageData(0, 0, width, height).data;
+    const rowSize = Math.ceil(width * 3 / 4) * 4;
+    const pixelSize = rowSize * height;
+    const buffer = new ArrayBuffer(54 + pixelSize);
+    const view = new DataView(buffer);
+    view.setUint8(0, 66);
+    view.setUint8(1, 77);
+    view.setUint32(2, buffer.byteLength, true);
+    view.setUint32(10, 54, true);
+    view.setUint32(14, 40, true);
+    view.setInt32(18, width, true);
+    view.setInt32(22, height, true);
+    view.setUint16(26, 1, true);
+    view.setUint16(28, 24, true);
+    view.setUint32(34, pixelSize, true);
+    let offset = 54;
+    for (let y = height - 1; y >= 0; y--) {
+      for (let x = 0; x < width; x++) {
+        const source = (y * width + x) * 4;
+        view.setUint8(offset++, pixels[source + 2]);
+        view.setUint8(offset++, pixels[source + 1]);
+        view.setUint8(offset++, pixels[source]);
+      }
+      offset += rowSize - width * 3;
+    }
+    return new Blob([buffer], { type: "image/bmp" });
+  }
+
+  async function canvasToIco(canvas) {
+    const png = await canvasToBlob(canvas, "image/png");
+    const pngBytes = new Uint8Array(await png.arrayBuffer());
+    const buffer = new ArrayBuffer(22 + pngBytes.length);
+    const view = new DataView(buffer);
+    view.setUint16(0, 0, true);
+    view.setUint16(2, 1, true);
+    view.setUint16(4, 1, true);
+    view.setUint8(6, canvas.width > 255 ? 0 : canvas.width);
+    view.setUint8(7, canvas.height > 255 ? 0 : canvas.height);
+    view.setUint8(8, 0);
+    view.setUint8(9, 0);
+    view.setUint16(10, 1, true);
+    view.setUint16(12, 32, true);
+    view.setUint32(14, pngBytes.length, true);
+    view.setUint32(18, 22, true);
+    new Uint8Array(buffer, 22).set(pngBytes);
+    return new Blob([buffer], { type: "image/x-icon" });
+  }
+
+  async function convertImageTool(file) {
+    const image = await loadImage(file);
+    const canvas = imageToCanvas(image);
+    if (selectedTool === "image to ico") {
+      downloadBlob(await canvasToIco(canvas), `${baseName(file)}.ico`);
+    } else if (selectedTool === "image to bmp") {
+      downloadBlob(canvasToBmp(canvas), `${baseName(file)}.bmp`);
+    } else if (selectedTool === "image to gif") {
+      const GIF = await loadGif();
+      const gif = new GIF({
+        workers: 2,
+        quality: 10,
+        workerScript: "https://unpkg.com/gif.js.optimized@1.0.1/dist/gif.worker.js"
+      });
+      gif.addFrame(canvas, { delay: 200, copy: true });
+      gif.on("finished", blob => downloadBlob(blob, `${baseName(file)}.gif`));
+      gif.render();
+    } else {
+      const target = selectedTool.split(" to ")[1];
+      const mime = target === "jpg" ? "image/jpeg" :
+        target === "png" ? "image/png" : "image/webp";
+      downloadBlob(await canvasToBlob(canvas, mime, 0.92), `${baseName(file)}.${target}`);
+    }
+    setStatus("Image converted successfully.");
+  }
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let value = "";
+    let quoted = false;
+    for (let index = 0; index < text.length; index++) {
+      const char = text[index];
+      if (char === '"' && quoted && text[index + 1] === '"') {
+        value += '"';
+        index++;
+      } else if (char === '"') {
+        quoted = !quoted;
+      } else if (char === "," && !quoted) {
+        row.push(value);
+        value = "";
+      } else if ((char === "\n" || char === "\r") && !quoted) {
+        if (char === "\r" && text[index + 1] === "\n") index++;
+        row.push(value);
+        rows.push(row);
+        row = [];
+        value = "";
+      } else {
+        value += char;
+      }
+    }
+    if (value || row.length) {
+      row.push(value);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function jsonToCsv(value) {
+    const rows = Array.isArray(value) ? value : [value];
+    const headers = Array.from(new Set(rows.flatMap(row =>
+      row && typeof row === "object" ? Object.keys(row) : []
+    )));
+    const escape = item => {
+      const text = item == null ? "" : String(item);
+      return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+    return [
+      headers.map(escape).join(","),
+      ...rows.map(row => headers.map(header => escape(row[header])).join(","))
+    ].join("\n");
+  }
+
+  function xmlToObject(node) {
+    const result = {};
+    const children = Array.from(node.children);
+    if (!children.length) return node.textContent.trim();
+    for (const child of children) {
+      const value = xmlToObject(child);
+      if (result[child.nodeName] !== undefined) {
+        if (!Array.isArray(result[child.nodeName])) result[child.nodeName] = [result[child.nodeName]];
+        result[child.nodeName].push(value);
+      } else {
+        result[child.nodeName] = value;
+      }
+    }
+    return result;
+  }
+
+  function jsonToXml(value, name = "root") {
+    if (value == null) return `<${name}/>`;
+    if (typeof value !== "object") return `<${name}>${xmlEscape(value)}</${name}>`;
+    return `<${name}>${Object.entries(value).map(([key, item]) => {
+      if (Array.isArray(item)) {
+        return item.map(child => jsonToXml(child, key)).join("");
+      }
+      return jsonToXml(item, key);
+    }).join("")}</${name}>`;
+  }
+
+  function parseYaml(text) {
+    const result = {};
+    const stack = [{ indent: -1, value: result }];
+    text.split(/\r?\n/).forEach(rawLine => {
+      const line = rawLine.replace(/\t/g, "  ");
+      if (!line.trim() || line.trim().startsWith("#")) return;
+      const indent = line.search(/\S/);
+      const content = line.trim();
+      const separator = content.indexOf(":");
+      if (separator < 0) throw new Error("Invalid YAML.");
+      const key = content.slice(0, separator).trim().replace(/^["']|["']$/g, "");
+      let value = content.slice(separator + 1).trim();
+      while (stack.length > 1 && indent <= stack[stack.length - 1].indent) stack.pop();
+      const parent = stack[stack.length - 1].value;
+      if (!value) {
+        const child = {};
+        parent[key] = child;
+        stack.push({ indent, value: child });
+      } else {
+        if (/^(true|false)$/i.test(value)) value = /^true$/i.test(value);
+        else if (/^-?\d+(\.\d+)?$/.test(value)) value = Number(value);
+        else value = value.replace(/^["']|["']$/g, "");
+        parent[key] = value;
+      }
+    });
+    return result;
+  }
+
+  function jsonToYaml(value, indent = 0) {
+    const prefix = " ".repeat(indent);
+    if (Array.isArray(value)) {
+      return value.map(item =>
+        `${prefix}- ${typeof item === "object" ? "\n" + jsonToYaml(item, indent + 2) : item}`
+      ).join("\n");
+    }
+    if (value && typeof value === "object") {
+      return Object.entries(value).map(([key, item]) =>
+        typeof item === "object" && item !== null ?
+          `${prefix}${key}:\n${jsonToYaml(item, indent + 2)}` :
+          `${prefix}${key}: ${item}`
+      ).join("\n");
+    }
+    return `${prefix}${value}`;
+  }
+
+  async function convertDataTool(file) {
+    const text = await file.text();
+    let output;
+    let filename;
+    let mime;
+    if (selectedTool === "json to csv") {
+      output = jsonToCsv(JSON.parse(text));
+      filename = `${baseName(file)}.csv`;
+      mime = "text/csv";
+    } else if (selectedTool === "csv to json") {
+      const rows = parseCsv(text);
+      const headers = rows.shift() || [];
+      output = JSON.stringify(rows.map(row =>
+        Object.fromEntries(headers.map((header, index) => [header, row[index] || ""]))
+      ), null, 2);
+      filename = `${baseName(file)}.json`;
+      mime = "application/json";
+    } else if (selectedTool === "xml to json") {
+      const doc = new DOMParser().parseFromString(text, "application/xml");
+      if (doc.querySelector("parsererror")) throw new Error("Invalid XML.");
+      output = JSON.stringify(xmlToObject(doc.documentElement), null, 2);
+      filename = `${baseName(file)}.json`;
+      mime = "application/json";
+    } else if (selectedTool === "json to xml") {
+      output = `<?xml version="1.0" encoding="UTF-8"?>\n${jsonToXml(JSON.parse(text))}`;
+      filename = `${baseName(file)}.xml`;
+      mime = "application/xml";
+    } else if (selectedTool === "yaml to json") {
+      output = JSON.stringify(parseYaml(text), null, 2);
+      filename = `${baseName(file)}.json`;
+      mime = "application/json";
+    } else {
+      output = jsonToYaml(JSON.parse(text));
+      filename = `${baseName(file)}.yaml`;
+      mime = "text/yaml";
+    }
+    downloadText(output, filename, mime);
+    setStatus("Data converted successfully.");
+  }
+
+  async function convertBase64Tool(file) {
+    if (selectedTool === "base64 encode") {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let index = 0; index < bytes.length; index += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
+      }
+      downloadText(btoa(binary), `${baseName(file)}.base64.txt`, "text/plain");
+      setStatus("File encoded to Base64.");
+      return;
+    }
+    const text = converterText.value.trim();
+    if (!text) throw new Error("Paste Base64 data.");
+    const binary = atob(text.replace(/\s/g, ""));
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    downloadBlob(new Blob([bytes]), "JJ-Decoded-File");
+    setStatus("Base64 decoded successfully.");
+  }
+
+  function tarHeader(name, size, timestamp = Math.floor(Date.now() / 1000)) {
+    const header = new Uint8Array(512);
+    const writeString = (offset, length, value) => {
+      const bytes = new TextEncoder().encode(value);
+      header.set(bytes.slice(0, length), offset);
+    };
+    const writeOctal = (offset, length, value) => {
+      const octal = value.toString(8).padStart(length - 1, "0") + "\0";
+      writeString(offset, length, octal);
+    };
+    writeString(0, 100, name);
+    writeOctal(100, 8, 0o644);
+    writeOctal(108, 8, 0);
+    writeOctal(116, 8, 0);
+    writeOctal(124, 12, size);
+    writeOctal(136, 12, timestamp);
+    header.fill(32, 148, 156);
+    writeString(156, 1, "0");
+    writeString(257, 6, "ustar\0");
+    writeString(263, 2, "00");
+    let checksum = 0;
+    for (const byte of header) checksum += byte;
+    writeString(148, 8, checksum.toString(8).padStart(6, "0") + "\0 ");
+    return header;
+  }
+
+  function createTar(entries) {
+    const chunks = [];
+    for (const entry of entries) {
+      const bytes = entry.bytes;
+      chunks.push(tarHeader(entry.name, bytes.length));
+      chunks.push(bytes);
+      const padding = (512 - bytes.length % 512) % 512;
+      if (padding) chunks.push(new Uint8Array(padding));
+    }
+    chunks.push(new Uint8Array(1024));
+    const length = chunks.reduce((total, chunk) => total + chunk.length, 0);
+    const output = new Uint8Array(length);
+    let offset = 0;
+    chunks.forEach(chunk => {
+      output.set(chunk, offset);
+      offset += chunk.length;
+    });
+    return output;
+  }
+
+  function parseTar(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const decoder = new TextDecoder();
+    const entries = [];
+    for (let offset = 0; offset + 512 <= bytes.length;) {
+      const header = bytes.slice(offset, offset + 512);
+      if (!header.some(Boolean)) break;
+      const name = decoder.decode(header.slice(0, 100)).replace(/\0.*$/, "");
+      const sizeText = decoder.decode(header.slice(124, 136)).replace(/\0.*$/, "").trim();
+      const size = parseInt(sizeText, 8) || 0;
+      offset += 512;
+      entries.push({ name, bytes: bytes.slice(offset, offset + size) });
+      offset += Math.ceil(size / 512) * 512;
+    }
+    return entries;
+  }
+
+  async function convertArchiveTool(file) {
+    if (selectedTool === "zip to tar") {
+      const JSZip = await loadZip();
+      const zip = await JSZip.loadAsync(await file.arrayBuffer());
+      const entries = [];
+      for (const name of Object.keys(zip.files)) {
+        if (!zip.files[name].dir) {
+          entries.push({ name, bytes: await zip.files[name].async("uint8array") });
+        }
+      }
+      downloadBlob(new Blob([createTar(entries)], { type: "application/x-tar" }),
+        `${baseName(file)}.tar`);
+      setStatus("ZIP archive converted to TAR.");
+      return;
+    }
+
+    if (selectedTool === "tar to zip") {
+      const JSZip = await loadZip();
+      const zip = new JSZip();
+      parseTar(await file.arrayBuffer()).forEach(entry => zip.file(entry.name, entry.bytes));
+      downloadBlob(await zip.generateAsync({ type: "blob" }), `${baseName(file)}.zip`);
+      setStatus("TAR archive converted to ZIP.");
+      return;
+    }
+
+    const libarchive = await loadLibarchive();
+    libarchive.Archive.init({
+      workerUrl: "https://unpkg.com/libarchive.js@1.3.0/dist/worker-bundle.js"
+    });
+    const archive = await libarchive.Archive.open(file);
+    const extracted = await archive.extractFiles();
+    const JSZip = await loadZip();
+    const zip = new JSZip();
+    const values = Array.isArray(extracted) ? extracted : Object.values(extracted);
+    for (const item of values) {
+      const name = item.name || item.fileName;
+      if (!name) continue;
+      const data = item.arrayBuffer ? await item.arrayBuffer() : item;
+      zip.file(name, data);
+    }
+    downloadBlob(await zip.generateAsync({ type: "blob" }), `${baseName(file)}.zip`);
+    setStatus("Archive converted to ZIP.");
+  }
+
+  async function convertMediaTool(file) {
+    const FFmpegWASM = await loadFfmpeg();
+    const ffmpeg = new FFmpegWASM.FFmpeg();
+    await ffmpeg.load({
+      coreURL: "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
+      wasmURL: "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm"
+    });
+    const inputName = `input.${extension(file.name)}`;
+    const target = selectedTool.split(" to ")[1];
+    const outputName = `output.${target}`;
+    await ffmpeg.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
+    let args = ["-i", inputName];
+    if (selectedTool === "mp4 to mp3") args.push("-vn", "-q:a", "2");
+    else if (selectedTool === "mp3 to wav") args.push("-acodec", "pcm_s16le");
+    else if (selectedTool === "wav to mp3") args.push("-q:a", "2");
+    else if (selectedTool === "m4a to mp3" || selectedTool === "ogg to mp3" ||
+             selectedTool === "flac to mp3") args.push("-q:a", "2");
+    else if (selectedTool === "video to gif") args.push("-vf", "fps=10,scale=640:-1");
+    else if (selectedTool === "video to webm") args.push("-c:v", "libvpx", "-c:a", "libopus");
+    else args.push("-c:v", "libx264", "-c:a", "aac");
+    args.push(outputName);
+    const exitCode = await ffmpeg.exec(args);
+    if (exitCode !== 0) throw new Error("The media conversion failed.");
+    const data = await ffmpeg.readFile(outputName);
+    const mime = target === "mp3" ? "audio/mpeg" :
+      target === "wav" ? "audio/wav" :
+      target === "gif" ? "image/gif" :
+      target === "webm" ? "video/webm" : "video/mp4";
+    downloadBlob(new Blob([data.buffer], { type: mime }), `${baseName(file)}.${target}`);
+    await ffmpeg.deleteFile(inputName);
+    await ffmpeg.deleteFile(outputName);
+    setStatus("Media converted successfully.");
+  }
+})();
+</script>
+</body>
+</html>
